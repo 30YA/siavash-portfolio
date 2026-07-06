@@ -1,4 +1,6 @@
 import { SectionHeading } from "@/components/portfolio/section-heading";
+import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@/components/ui/card";
 import { experience } from "@/lib/portfolio-data";
 
 export function ExperienceSection() {
@@ -7,11 +9,11 @@ export function ExperienceSection() {
       <SectionHeading kicker="git log --experience" title="Work that shipped" />
       <div className="space-y-5">
         {experience.map((item) => (
-          <article
+          <Card
             className="portfolio-card reveal-card group p-5 transition duration-300 hover:border-[color-mix(in_srgb,var(--portfolio-accent)_60%,transparent)]"
             key={item.company}
           >
-            <div className="grid gap-5 lg:grid-cols-[0.9fr_1.5fr]">
+            <CardContent className="grid gap-5 p-0 lg:grid-cols-[0.9fr_1.5fr]">
               <div>
                 <p className="text-sm text-[var(--portfolio-accent)]">
                   {item.period}
@@ -24,9 +26,13 @@ export function ExperienceSection() {
                 </p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {item.stack.map((tech) => (
-                    <span className="tech-chip" key={tech}>
+                    <Badge
+                      className="border-[var(--portfolio-border)] bg-[var(--portfolio-elevated)] px-2.5 py-1 font-normal text-[var(--portfolio-muted)]"
+                      variant="outline"
+                      key={tech}
+                    >
                       {tech}
-                    </span>
+                    </Badge>
                   ))}
                 </div>
               </div>
@@ -38,8 +44,8 @@ export function ExperienceSection() {
                   </li>
                 ))}
               </ul>
-            </div>
-          </article>
+            </CardContent>
+          </Card>
         ))}
       </div>
     </section>

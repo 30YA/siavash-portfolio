@@ -3,6 +3,8 @@
 import { MonitorCog, Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { Button } from "@/components/ui/button";
+
 const storageKey = "siavash-portfolio-theme";
 
 type Theme = "dark" | "light";
@@ -38,12 +40,13 @@ export function ThemeToggle() {
   }
 
   return (
-    <button
+    <Button
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       className="theme-toggle"
       onClick={toggleTheme}
       suppressHydrationWarning
       type="button"
+      variant="outline"
     >
       <span className="theme-toggle__track">
         <span className="theme-toggle__thumb">
@@ -54,6 +57,6 @@ export function ThemeToggle() {
         {theme === "dark" ? "dark" : "light"}
       </span>
       <MonitorCog className="hidden text-[var(--portfolio-muted)] md:block" size={15} />
-    </button>
+    </Button>
   );
 }

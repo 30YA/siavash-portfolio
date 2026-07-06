@@ -32,7 +32,7 @@ export default function RootLayout({
         "antialiased",
         geistSans.variable,
         jetBrainsMono.variable,
-        "font-mono",
+        "font-sans",
       )}
     >
       <body className="min-h-full flex flex-col">

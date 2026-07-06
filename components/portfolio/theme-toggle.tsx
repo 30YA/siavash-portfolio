@@ -42,21 +42,21 @@ export function ThemeToggle() {
   return (
     <Button
       aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
-      className="theme-toggle"
+      className="h-10 rounded-lg border-border bg-card px-2.5 text-secondary-foreground hover:-translate-y-0.5 hover:border-ring/60 hover:bg-card"
       onClick={toggleTheme}
       suppressHydrationWarning
       type="button"
       variant="outline"
     >
-      <span className="theme-toggle__track">
-        <span className="theme-toggle__thumb">
+      <span className="relative inline-flex h-5 w-10 items-center rounded-full bg-ring/20 p-0.5">
+        <span className="[html[data-portfolio-theme=light]_&]:translate-x-5 grid h-4 w-4 place-items-center rounded-full bg-background text-ring transition-transform">
           {theme === "dark" ? <Moon size={14} /> : <Sun size={14} />}
         </span>
       </span>
       <span className="hidden text-xs font-semibold sm:inline">
         {theme === "dark" ? "dark" : "light"}
       </span>
-      <MonitorCog className="hidden text-[var(--portfolio-muted)] md:block" size={15} />
+      <MonitorCog className="hidden text-muted-foreground md:block" size={15} />
     </Button>
   );
 }

@@ -10,24 +10,20 @@ export function ExperienceSection() {
       <div className="space-y-5">
         {experience.map((item) => (
           <Card
-            className="portfolio-card reveal-card group p-5 transition duration-300 hover:border-[color-mix(in_srgb,var(--portfolio-accent)_60%,transparent)]"
+            className="portfolio-card reveal-card group p-5 transition duration-300 hover:border-ring/60"
             key={item.company}
           >
             <CardContent className="grid gap-5 p-0 lg:grid-cols-[0.9fr_1.5fr]">
               <div>
-                <p className="text-sm text-[var(--portfolio-accent)]">
-                  {item.period}
-                </p>
-                <h3 className="mt-2 text-xl font-semibold text-[var(--portfolio-strong)]">
+                <p className="text-sm text-ring">{item.period}</p>
+                <h3 className="mt-2 text-xl font-semibold text-secondary-foreground">
                   {item.role}
                 </h3>
-                <p className="mt-2 text-[var(--portfolio-muted)]">
-                  {item.company}
-                </p>
+                <p className="mt-2 text-muted-foreground">{item.company}</p>
                 <div className="mt-4 flex flex-wrap gap-2">
                   {item.stack.map((tech) => (
                     <Badge
-                      className="border-[var(--portfolio-border)] bg-[var(--portfolio-elevated)] px-2.5 py-1 font-normal text-[var(--portfolio-muted)]"
+                      className="border-border bg-secondary px-2.5 py-1 font-normal text-muted-foreground"
                       variant="outline"
                       key={tech}
                     >
@@ -36,10 +32,10 @@ export function ExperienceSection() {
                   ))}
                 </div>
               </div>
-              <ul className="space-y-3 text-sm leading-7 text-[var(--portfolio-text)]">
+              <ul className="space-y-3 text-sm leading-7 text-foreground">
                 {item.points.map((point) => (
                   <li className="flex gap-3" key={point}>
-                    <span className="mt-2 h-2 w-2 shrink-0 rounded-sm bg-[var(--portfolio-accent)]" />
+                    <span className="mt-2 h-2 w-2 shrink-0 rounded-sm bg-ring" />
                     <span>{point}</span>
                   </li>
                 ))}

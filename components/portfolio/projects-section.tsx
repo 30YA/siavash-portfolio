@@ -2,7 +2,13 @@ import { ArrowUpRight, Layers3 } from "lucide-react";
 
 import { SectionHeading } from "@/components/portfolio/section-heading";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { projects } from "@/lib/portfolio-data";
 
 export function ProjectsSection() {
@@ -12,34 +18,32 @@ export function ProjectsSection() {
       <div className="grid gap-4 md:grid-cols-2">
         {projects.map((project) => (
           <Card
-            className="portfolio-card reveal-card group p-5 transition duration-300 hover:-translate-y-1 hover:border-[color-mix(in_srgb,var(--portfolio-accent)_60%,transparent)]"
+            className="portfolio-card reveal-card group p-5 transition duration-300 hover:-translate-y-1 hover:border-ring/60"
             key={project.name}
           >
             <CardHeader className="flex-row items-start justify-between gap-4 p-0">
-              <div className="grid h-11 w-11 place-items-center rounded-lg border border-[var(--portfolio-border)] bg-[var(--portfolio-elevated)] text-[var(--portfolio-accent)]">
+              <div className="grid h-11 w-11 place-items-center rounded-lg border border-border bg-secondary text-ring">
                 <Layers3 size={19} />
               </div>
               <Badge
-                className="border-[var(--portfolio-border)] bg-transparent px-2 py-1 font-normal text-[var(--portfolio-muted)]"
+                className="max-w-36 whitespace-normal border-border bg-transparent px-2 py-1 text-right font-normal text-muted-foreground"
                 variant="outline"
               >
                 {project.tag}
               </Badge>
             </CardHeader>
             <CardContent className="p-0 pt-5">
-              <CardTitle className="text-xl text-[var(--portfolio-strong)]">
+              <CardTitle className="text-xl text-secondary-foreground">
                 {project.name}
               </CardTitle>
-              <p className="mt-3 min-h-16 text-sm leading-7 text-[var(--portfolio-muted)]">
+              <p className="mt-3 min-h-16 text-sm leading-7 text-muted-foreground">
                 {project.body}
               </p>
             </CardContent>
-            <CardFooter className="mt-5 flex items-center justify-between border-t border-[var(--portfolio-border)] p-0 pt-4 text-sm">
-              <span className="text-[var(--portfolio-accent)]">
-                {project.signal}
-              </span>
+            <CardFooter className="mt-5 flex items-center justify-between border-t border-border p-0 pt-4 text-sm">
+              <span className="text-ring">{project.signal}</span>
               <ArrowUpRight
-                className="text-[var(--portfolio-muted)] transition group-hover:text-[var(--portfolio-accent)]"
+                className="text-muted-foreground transition group-hover:text-ring"
                 size={17}
               />
             </CardFooter>

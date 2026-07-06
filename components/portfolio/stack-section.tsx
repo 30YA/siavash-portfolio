@@ -15,16 +15,16 @@ export function StackSection() {
         <SectionHeading kicker="package.json" title="Stack and values" />
         <Card className="portfolio-card reveal-card">
           <CardContent className="p-5">
-            <div className="mb-5 flex items-center gap-3 text-[var(--portfolio-strong)]">
-              <Code2 className="text-[var(--portfolio-accent)]" size={20} />
+            <div className="mb-5 flex items-center gap-3 text-secondary-foreground">
+              <Code2 className="text-ring" size={20} />
               <span>Modern frontend with product instincts</span>
             </div>
-            <p className="text-sm leading-7 text-[var(--portfolio-muted)]">
+            <p className="text-sm leading-7 text-muted-foreground">
               Hands-on with React, Next.js, TypeScript and scalable UI
               architecture. Focused on SSR, SSG, frontend performance metrics,
               maintainable code and collaboration with backend teams.
             </p>
-            <div className="mt-6 flex items-center gap-2 text-sm text-[var(--portfolio-muted)]">
+            <div className="mt-6 flex items-center gap-2 text-sm text-muted-foreground">
               <MapPin size={16} />
               Tehran, Iran
             </div>
@@ -33,14 +33,14 @@ export function StackSection() {
       </div>
       <Card className="portfolio-card reveal-card">
         <CardContent className="p-5">
-          <div className="mb-5 flex items-center gap-3 text-[var(--portfolio-strong)]">
-            <Braces className="text-[var(--portfolio-accent)]" size={20} />
+          <div className="mb-5 flex items-center gap-3 text-secondary-foreground">
+            <Braces className="text-ring" size={20} />
             <span>Skills registry</span>
           </div>
           <div className="flex flex-wrap gap-2">
             {skills.map((skill) => (
               <Badge
-                className="border-[var(--portfolio-border)] bg-[var(--portfolio-elevated)] px-3 py-2 font-normal text-[var(--portfolio-text)] hover:border-[color-mix(in_srgb,var(--portfolio-accent)_60%,transparent)] hover:text-[var(--portfolio-accent)]"
+                className="border-border bg-secondary px-3 py-2 font-normal text-foreground hover:border-ring/60 hover:text-ring"
                 variant="outline"
                 key={skill}
               >

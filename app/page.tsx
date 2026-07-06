@@ -12,7 +12,7 @@ export default function Home() {
       <div className="portfolio-grid-bg pointer-events-none fixed inset-0" />
       <div className="portfolio-glow pointer-events-none fixed inset-x-0 top-0 h-96" />
 
-      <div className="relative mx-auto w-full max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-7xl px-3 py-4 sm:px-6 sm:py-5 lg:px-8">
         <PortfolioHeader />
         <HeroSection />
         <ExperienceSection />

@@ -18,9 +18,11 @@ export function ContactSection() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const subject = encodeURIComponent(`Portfolio contact from ${name || "visitor"}`);
+    const subject = encodeURIComponent(
+      `Portfolio contact from ${name || "visitor"}`,
+    );
     const body = encodeURIComponent(
-      [`Name: ${name}`, `Email: ${email}`, "", message].join("\n")
+      [`Name: ${name}`, `Email: ${email}`, "", message].join("\n"),
     );
 
     window.location.href = `mailto:siavash.aghazadeh@gmail.com?subject=${subject}&body=${body}`;
@@ -28,27 +30,32 @@ export function ContactSection() {
 
   return (
     <section className="py-14 sm:py-16" id="contact">
-      <SectionHeading kicker="contact-us" title="Let us build something sharp" />
+      <SectionHeading
+        kicker="contact-us"
+        title="Let us build something sharp"
+      />
       <div className="grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
         <Card className="portfolio-card reveal-card">
           <CardContent className="p-5 sm:p-6">
-            <div className="mb-5 grid h-12 w-12 place-items-center rounded-lg border border-[var(--portfolio-border)] bg-[var(--portfolio-elevated)] text-[var(--portfolio-accent)]">
+            <div className="mb-5 grid h-12 w-12 place-items-center rounded-lg border border-border bg-secondary text-ring">
               <MessageSquareText size={21} />
             </div>
-            <h3 className="text-xl font-semibold text-[var(--portfolio-strong)]">
+            <h3 className="text-xl font-semibold text-secondary-foreground">
               Available for product-minded frontend work.
             </h3>
-            <p className="mt-4 text-sm leading-7 text-[var(--portfolio-muted)]">
+            <p className="mt-4 text-sm leading-7 text-muted-foreground">
               Send the context, the product goal, or the rough idea. I usually
               think best when there is a real workflow to untangle.
             </p>
-            <div className="mt-6 space-y-3 text-sm text-[var(--portfolio-muted)]">
+            <div className="mt-6 space-y-3 text-sm text-muted-foreground">
               <a
-                className="flex items-center gap-3 transition hover:text-[var(--portfolio-accent)]"
+                className="flex min-w-0 items-center gap-3 transition hover:text-ring"
                 href="mailto:siavash.aghazadeh@gmail.com"
               >
-                <Mail size={16} />
-                siavash.aghazadeh@gmail.com
+                <Mail className="shrink-0" size={16} />
+                <span className="min-w-0 break-all">
+                  siavash.aghazadeh@gmail.com
+                </span>
               </a>
               <p className="flex items-center gap-3">
                 <MapPin size={16} />
@@ -62,22 +69,22 @@ export function ContactSection() {
           <CardContent className="p-5 sm:p-6">
             <form className="grid gap-4" onSubmit={handleSubmit}>
               <div className="grid gap-4 sm:grid-cols-2">
-                <Label className="text-[var(--portfolio-muted)]">
+                <Label className="text-muted-foreground">
                   <span>Name</span>
                   <Input
                     autoComplete="name"
-                    className="h-11 rounded-lg border-[var(--portfolio-border)] bg-[var(--input)] px-3 text-[var(--portfolio-strong)] placeholder:text-[color-mix(in_srgb,var(--portfolio-muted)_72%,transparent)] focus-visible:border-[color-mix(in_srgb,var(--portfolio-accent)_70%,transparent)] focus-visible:ring-[color-mix(in_srgb,var(--portfolio-accent)_16%,transparent)]"
+                    className="h-11 rounded-lg border-border bg-input px-3 text-secondary-foreground placeholder:text-muted-foreground/70 focus-visible:border-ring/70 focus-visible:ring-ring/15"
                     onChange={(event) => setName(event.target.value)}
                     placeholder="Your name"
                     required
                     value={name}
                   />
                 </Label>
-                <Label className="text-[var(--portfolio-muted)]">
+                <Label className="text-muted-foreground">
                   <span>Email</span>
                   <Input
                     autoComplete="email"
-                    className="h-11 rounded-lg border-[var(--portfolio-border)] bg-[var(--input)] px-3 text-[var(--portfolio-strong)] placeholder:text-[color-mix(in_srgb,var(--portfolio-muted)_72%,transparent)] focus-visible:border-[color-mix(in_srgb,var(--portfolio-accent)_70%,transparent)] focus-visible:ring-[color-mix(in_srgb,var(--portfolio-accent)_16%,transparent)]"
+                    className="h-11 rounded-lg border-border bg-input px-3 text-secondary-foreground placeholder:text-muted-foreground/70 focus-visible:border-ring/70 focus-visible:ring-ring/15"
                     onChange={(event) => setEmail(event.target.value)}
                     placeholder="you@example.com"
                     required
@@ -86,10 +93,10 @@ export function ContactSection() {
                   />
                 </Label>
               </div>
-              <Label className="text-[var(--portfolio-muted)]">
+              <Label className="text-muted-foreground">
                 <span>Message</span>
                 <Textarea
-                  className="min-h-36 resize-none rounded-lg border-[var(--portfolio-border)] bg-[var(--input)] px-3 text-[var(--portfolio-strong)] placeholder:text-[color-mix(in_srgb,var(--portfolio-muted)_72%,transparent)] focus-visible:border-[color-mix(in_srgb,var(--portfolio-accent)_70%,transparent)] focus-visible:ring-[color-mix(in_srgb,var(--portfolio-accent)_16%,transparent)]"
+                  className="min-h-36 resize-none rounded-lg border-border bg-input px-3 text-secondary-foreground placeholder:text-muted-foreground/70 focus-visible:border-ring/70 focus-visible:ring-ring/15"
                   onChange={(event) => setMessage(event.target.value)}
                   placeholder="Tell me what you want to ship..."
                   required
@@ -98,7 +105,7 @@ export function ContactSection() {
                 />
               </Label>
               <Button
-                className="h-11 w-full rounded-lg border border-[color-mix(in_srgb,var(--portfolio-accent)_82%,transparent)] bg-[var(--portfolio-accent-strong)] text-white hover:-translate-y-0.5 hover:bg-[var(--portfolio-accent)] sm:w-fit"
+                className="h-11 w-full rounded-lg border border-ring/80 bg-primary text-white hover:-translate-y-0.5 hover:bg-ring sm:w-fit"
                 size="lg"
                 type="submit"
               >

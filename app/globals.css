@@ -124,7 +124,8 @@
   body {
     @apply bg-background text-foreground;
   }
-  button:not(:disabled), [role="button"]:not(:disabled) {
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
     cursor: pointer;
   }
   html {
@@ -134,90 +135,95 @@
 
 @layer components {
   .portfolio-shell {
-    --portfolio-bg: #010409;
-    --portfolio-card: rgb(13 17 23 / 84%);
-    --portfolio-elevated: #010409;
-    --portfolio-border: #30363d;
-    --portfolio-text: #c9d1d9;
-    --portfolio-strong: #f0f6fc;
-    --portfolio-muted: #8b949e;
-    --portfolio-accent: #39d353;
-    --portfolio-accent-strong: #238636;
-    --portfolio-grid: rgb(48 54 61 / 26%);
-    --portfolio-glow: rgb(46 160 67 / 18%);
-    --portfolio-shadow: rgb(1 4 9 / 35%);
     --contribution-0: #161b22;
     --contribution-1: #0e4429;
     --contribution-2: #006d32;
     --contribution-3: #26a641;
     --contribution-4: #39d353;
-    --background: var(--portfolio-bg);
-    --foreground: var(--portfolio-text);
-    --card: var(--portfolio-card);
-    --card-foreground: var(--portfolio-text);
-    --popover: var(--portfolio-card);
-    --popover-foreground: var(--portfolio-text);
-    --primary: var(--portfolio-accent-strong);
+    --background: #010409;
+    --foreground: #c9d1d9;
+    --card: rgb(13 17 23 / 84%);
+    --card-foreground: #c9d1d9;
+    --popover: rgb(13 17 23 / 96%);
+    --popover-foreground: #c9d1d9;
+    --primary: #238636;
     --primary-foreground: #ffffff;
-    --secondary: var(--portfolio-elevated);
-    --secondary-foreground: var(--portfolio-strong);
-    --muted: var(--portfolio-elevated);
-    --muted-foreground: var(--portfolio-muted);
-    --accent: color-mix(in srgb, var(--portfolio-accent) 14%, var(--portfolio-elevated));
-    --accent-foreground: var(--portfolio-strong);
-    --border: var(--portfolio-border);
-    --input: color-mix(in srgb, var(--portfolio-card) 78%, var(--portfolio-bg));
-    --ring: var(--portfolio-accent);
-    background: var(--portfolio-bg);
-    color: var(--portfolio-text);
+    --secondary: #010409;
+    --secondary-foreground: #f0f6fc;
+    --muted: #010409;
+    --muted-foreground: #8b949e;
+    --accent: rgb(57 211 83 / 14%);
+    --accent-foreground: #f0f6fc;
+    --border: #30363d;
+    --input: rgb(13 17 23 / 78%);
+    --ring: #39d353;
+    background: #010409;
+    color: #c9d1d9;
     transition:
       background-color 260ms ease,
       color 260ms ease;
   }
 
   :root[data-portfolio-theme="light"] .portfolio-shell {
-    --portfolio-bg: #f6f8fa;
-    --portfolio-card: rgb(255 255 255 / 86%);
-    --portfolio-elevated: #eef4ee;
-    --portfolio-border: #d0d7de;
-    --portfolio-text: #24292f;
-    --portfolio-strong: #0d1117;
-    --portfolio-muted: #57606a;
-    --portfolio-accent: #1f883d;
-    --portfolio-accent-strong: #1a7f37;
-    --portfolio-grid: rgb(31 136 61 / 13%);
-    --portfolio-glow: rgb(31 136 61 / 16%);
-    --portfolio-shadow: rgb(36 41 47 / 12%);
     --contribution-0: #ebedf0;
     --contribution-1: #aceebb;
     --contribution-2: #4ac26b;
     --contribution-3: #2da44e;
     --contribution-4: #116329;
-    --primary: var(--portfolio-accent-strong);
+    --background: #f6f8fa;
+    --foreground: #24292f;
+    --card: rgb(255 255 255 / 86%);
+    --card-foreground: #24292f;
+    --popover: rgb(255 255 255 / 96%);
+    --popover-foreground: #24292f;
+    --primary: #1a7f37;
     --primary-foreground: #ffffff;
+    --secondary: #eef4ee;
+    --secondary-foreground: #0d1117;
+    --muted: #eef4ee;
+    --muted-foreground: #57606a;
+    --accent: rgb(31 136 61 / 13%);
+    --accent-foreground: #0d1117;
+    --border: #d0d7de;
+    --input: rgb(255 255 255 / 78%);
+    --ring: #1f883d;
+    background: #f6f8fa;
+    color: #24292f;
   }
 
   .portfolio-grid-bg {
     background-image:
-      linear-gradient(var(--portfolio-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--portfolio-grid) 1px, transparent 1px);
+      linear-gradient(rgb(48 54 61 / 26%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(48 54 61 / 26%) 1px, transparent 1px);
     background-size: 44px 44px;
     opacity: 0.74;
+  }
+
+  :root[data-portfolio-theme="light"] .portfolio-grid-bg {
+    background-image:
+      linear-gradient(rgb(31 136 61 / 13%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(31 136 61 / 13%) 1px, transparent 1px);
   }
 
   .portfolio-glow {
     background: radial-gradient(
       circle at top,
-      var(--portfolio-glow),
+      rgb(46 160 67 / 18%),
+      transparent 58%
+    );
+  }
+
+  :root[data-portfolio-theme="light"] .portfolio-glow {
+    background: radial-gradient(
+      circle at top,
+      rgb(31 136 61 / 16%),
       transparent 58%
     );
   }
 
   .portfolio-card {
-    @apply rounded-lg border;
-    background: var(--portfolio-card);
-    border-color: var(--portfolio-border);
-    box-shadow: 0 22px 80px var(--portfolio-shadow);
+    @apply rounded-lg border border-border bg-card text-card-foreground;
+    box-shadow: 0 22px 80px rgb(1 4 9 / 35%);
     backdrop-filter: blur(18px);
   }
 
@@ -226,15 +232,14 @@
   }
 
   .contribution-scroll {
-    --contribution-gap: 3px;
+    --contribution-gap: 2px;
     --contribution-cell-size: clamp(
-      7px,
+      3px,
       calc((100cqw - (51 * var(--contribution-gap))) / 52),
       11px
     );
-    @apply -mx-1 overflow-x-auto overflow-y-visible px-1 pb-2;
-    scrollbar-color: color-mix(in srgb, var(--portfolio-accent) 45%, transparent)
-      transparent;
+    @apply overflow-x-hidden overflow-y-visible pb-2;
+    scrollbar-color: rgb(57 211 83 / 45%) transparent;
     scrollbar-width: thin;
   }
 
@@ -259,130 +264,33 @@
 
   .contribution-cell:hover {
     filter: brightness(1.15);
-    transform: scale(1.18);
   }
 
   @media (min-width: 640px) {
     .contribution-scroll {
-      --contribution-gap: 4px;
+      --contribution-gap: 3px;
+      --contribution-cell-size: clamp(
+        7px,
+        calc((100cqw - (51 * var(--contribution-gap))) / 52),
+        11px
+      );
+      @apply -mx-1 overflow-x-auto px-1;
+    }
+
+    .contribution-cell:hover {
+      transform: scale(1.18);
     }
   }
 
   @container (min-width: 760px) {
+    .contribution-scroll {
+      --contribution-gap: 4px;
+    }
+
     .contribution-matrix {
       justify-content: center;
       width: 100%;
     }
-  }
-
-  .nav-link {
-    @apply rounded-md border border-transparent px-3 py-2 transition;
-  }
-
-  .nav-link:hover {
-    background: var(--portfolio-card);
-    border-color: var(--portfolio-border);
-    color: var(--portfolio-strong);
-  }
-
-  .primary-action {
-    @apply inline-flex h-11 items-center gap-2 rounded-lg border px-4 text-sm font-semibold text-white transition;
-    background: var(--portfolio-accent-strong);
-    border-color: color-mix(in srgb, var(--portfolio-accent) 82%, transparent);
-  }
-
-  .primary-action:hover {
-    background: var(--portfolio-accent);
-    color: #ffffff;
-    transform: translateY(-1px);
-  }
-
-  .secondary-action {
-    @apply inline-flex h-11 items-center gap-2 rounded-lg border px-4 text-sm font-semibold transition;
-    background: var(--portfolio-card);
-    border-color: var(--portfolio-border);
-    color: var(--portfolio-text);
-  }
-
-  .secondary-action:hover {
-    border-color: color-mix(in srgb, var(--portfolio-accent) 60%, transparent);
-    color: var(--portfolio-strong);
-    transform: translateY(-1px);
-  }
-
-  .tech-chip {
-    @apply rounded-md border px-2.5 py-1 text-xs;
-    background: var(--portfolio-elevated);
-    border-color: var(--portfolio-border);
-    color: var(--portfolio-muted);
-  }
-
-  .skill-pill {
-    @apply rounded-md border px-3 py-2 text-xs transition;
-    background: var(--portfolio-elevated);
-    border-color: var(--portfolio-border);
-    color: var(--portfolio-text);
-  }
-
-  .skill-pill:hover {
-    border-color: color-mix(in srgb, var(--portfolio-accent) 60%, transparent);
-    color: var(--portfolio-accent);
-    transform: translateY(-1px);
-  }
-
-  .theme-toggle {
-    @apply inline-flex h-10 items-center gap-2 rounded-lg border px-2.5 transition;
-    background: var(--portfolio-card);
-    border-color: var(--portfolio-border);
-    color: var(--portfolio-strong);
-  }
-
-  .theme-toggle:hover {
-    border-color: color-mix(in srgb, var(--portfolio-accent) 60%, transparent);
-    transform: translateY(-1px);
-  }
-
-  .theme-toggle__track {
-    @apply relative inline-flex h-5 w-10 items-center rounded-full p-0.5;
-    background: color-mix(in srgb, var(--portfolio-accent) 22%, var(--portfolio-border));
-  }
-
-  .theme-toggle__thumb {
-    @apply grid h-4 w-4 place-items-center rounded-full transition-transform;
-    background: var(--portfolio-bg);
-    color: var(--portfolio-accent);
-  }
-
-  :root[data-portfolio-theme="light"] .theme-toggle__thumb {
-    transform: translateX(20px);
-  }
-
-  .contact-field {
-    @apply grid gap-2 text-sm;
-    color: var(--portfolio-muted);
-  }
-
-  .contact-field input,
-  .contact-field textarea {
-    @apply min-h-11 rounded-lg border px-3 py-2 text-sm outline-none transition;
-    background: color-mix(in srgb, var(--portfolio-card) 78%, var(--portfolio-bg));
-    border-color: var(--portfolio-border);
-    color: var(--portfolio-strong);
-  }
-
-  .contact-field textarea {
-    @apply resize-none;
-  }
-
-  .contact-field input:focus,
-  .contact-field textarea:focus {
-    border-color: color-mix(in srgb, var(--portfolio-accent) 70%, transparent);
-    box-shadow: 0 0 0 3px color-mix(in srgb, var(--portfolio-accent) 16%, transparent);
-  }
-
-  .contact-field input::placeholder,
-  .contact-field textarea::placeholder {
-    color: color-mix(in srgb, var(--portfolio-muted) 72%, transparent);
   }
 
   .reveal-card {
